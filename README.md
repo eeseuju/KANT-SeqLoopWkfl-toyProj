@@ -56,6 +56,26 @@ KANT-SeqLoopWkfl-toyProj/
 
 <br>
 
+**[참고] 도메인(데이터) 모델 구조**
+
+```
+실행 (thread_id: 음성 1건 = 실행 1회)
+└─ Checkpoint (노드가 끝날 때마다 저장되는 스냅샷, checkpoints 테이블: step, node, next_node, status, state)
+   └─ VoiceMailState (state에 담기는, 그래프가 들고 다니는 상태)
+      ├─ 입력       audio_path, transcript
+      ├─ 수신자     recipient_name, mentioned_email, recipient_email
+      │             └─ Contact (주소록, contacts 테이블)
+      ├─ 초안       subject, body
+      ├─ 검수       Evaluation[] (round, score, feedback), iteration_count
+      └─ 사람 개입  Ask ↔ Answer
+                    ├─ ChooseContact  ↔ PickContact
+                    ├─ ConfirmContact ↔ Approve / EnterEmail / Discard
+                    ├─ EnterEmail     ↔ EnterEmail
+                    └─ ApproveMail    ↔ Approve / Edit / Discard
+```
+
+<br>
+
 ## 프로젝트 개발환경
 
 | 구분     | 스택                                                                                                                          |
