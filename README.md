@@ -19,7 +19,7 @@
 ## 프로젝트 구조
 
 ```
-KANT-Orchestration-toyProj/
+KANT-SeqLoopWkfl-toyProj/
 ├─ Cargo.toml
 ├─ compose.yaml                   # PostgreSQL 17 (Kiri/Docker 호환)
 ├─ .env.example                   # 필요한 환경 변수 이름
